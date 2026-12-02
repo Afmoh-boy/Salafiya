@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply text-slate-800 antialiased font-sans bg-slate-50 text-[16px] sm:text-[17px] leading-relaxed;
+  }
+
+  /* Globally enhance buttons and touch targets for superior readability and phone comfort */
+  button {
+    @apply text-sm sm:text-base font-bold tracking-wide py-2.5 px-4 active:scale-[0.98] transition-transform duration-100;
+  }
+
+  /* Elevate input fields for comfortable reading & tactile entry */
+  input, select, textarea {
+    @apply text-sm sm:text-base p-3 rounded-xl border border-slate-200 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all;
+  }
+
+  /* Make tables and headers highly legible */
+  th {
+    @apply text-xs sm:text-sm font-extrabold tracking-wider uppercase text-slate-500 p-3;
+  }
+
+  td {
+    @apply text-sm sm:text-base text-slate-800 p-3.5;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(2deg);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@media print {
+  /* Set body to hidden on print to hide all UI chrome */
+  body {
+    visibility: hidden !important;
+    background: white !important;
+  }
+
+  /* Make only the explicit printable containers and their children visible */
+  #print-workspace-area,
+  #print-workspace-area *,
+  #mock-print-workspace-area,
+  #mock-print-workspace-area *,
+  #terminal-report-sheet,
+  #terminal-report-sheet * {
+    visibility: visible !important;
+  }
+
+  /* Force all ancestor elements of printable areas to be visible & unclipped on print */
+  #root,
+  #root *,
+  div,
+  main,
+  section {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  /* Position the print containers at absolute top-left of the physical paper */
+  #print-workspace-area,
+  #mock-print-workspace-area {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 99999 !important;
+    overflow: visible !important;
+  }
+
+  #terminal-report-sheet {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 1.5rem !important;
+    border: none !important;
+    box-shadow: none !important;
+    z-index: 99999 !important;
+    overflow: visible !important;
+  }
+
+  /* Ensure page-breaks function nicely for single-page and bulk printing */
+  .print-page {
+    page-break-after: always !important;
+    page-break-inside: avoid !important;
+    break-after: page !important;
+    margin: 0 !important;
+    padding: 1.5rem !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+}
+
+/* Report card compact tables to ensure they never overflow the card boundaries on screen or print */
+#terminal-report-sheet th,
+#print-workspace-area th {
+  font-size: 10px !important;
+  padding: 6px 4px !important;
+  line-height: 1.2 !important;
+  color: #0f172a !important; /* slate-900 */
+}
+
+#terminal-report-sheet td,
+#print-workspace-area td {
+  font-size: 10px !important;
+  padding: 6px 4px !important;
+  line-height: 1.2 !important;
+}

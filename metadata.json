@@ -1,0 +1,6 @@
+{
+  "name": "SALAFIYA ISLAMIC BASIC SCHOOL",
+  "description": "A beautiful, modern portal homepage for Salafiya Islamic Basic School featuring elegant student, parent, and teacher portal navigation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
